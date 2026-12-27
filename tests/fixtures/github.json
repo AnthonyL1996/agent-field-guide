@@ -1,0 +1,14 @@
+{
+  "ok": {"status": 200, "headers": {}, "body": {"full_name": "example/tool", "archived": false, "license": {"spdx_id": "MIT"}}},
+  "archived": {"status": 200, "headers": {}, "body": {"full_name": "example/tool", "archived": true, "license": {"spdx_id": "MIT"}}},
+  "relicensed": {"status": 200, "headers": {}, "body": {"full_name": "example/tool", "archived": false, "license": {"spdx_id": "BUSL-1.1"}}},
+  "unlicensed": {"status": 200, "headers": {}, "body": {"full_name": "example/tool", "archived": false, "license": null}},
+  "renamed": {"status": 200, "headers": {}, "body": {"full_name": "new-owner/tool", "archived": false, "license": {"spdx_id": "MIT"}}},
+  "file_same": {"status": 200, "headers": {}, "body": {"sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}},
+  "file_changed": {"status": 200, "headers": {}, "body": {"sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}},
+  "not_found": {"status": 404, "headers": {}, "body": {"message": "Not Found"}},
+  "moved": {"status": 301, "headers": {"location": "https://api.github.com/repositories/1"}, "body": {"message": "Moved Permanently"}},
+  "rate_limit": {"status": 403, "headers": {"x-ratelimit-remaining": "0"}, "body": {"message": "API rate limit exceeded"}},
+  "forbidden": {"status": 403, "headers": {}, "body": {"message": "Forbidden"}},
+  "server_error": {"status": 502, "headers": {}, "body": {}}
+}

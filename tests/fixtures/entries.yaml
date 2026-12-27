@@ -1,0 +1,24 @@
+# Two valid entries. Tests change copies of them.
+- id: example-tool
+  name: Example tool
+  url: https://github.com/example/tool
+  licence: MIT
+  category: serving
+  use: Does things.
+  note: Has a | pipe in the caveat.
+  status: active
+  checked: 2026-12-01
+  checked_scope: licence
+  checked_how: Read LICENSE.
+  licence_files:
+    LICENSE: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+- id: example-site
+  name: Example site
+  url: https://example.com/tool
+  licence: Not recorded
+  category: banking
+  use: Does other things.
+  status: parked
+  checked: null
+  checked_scope: none
+  checked_how: Not checked.
