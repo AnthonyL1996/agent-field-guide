@@ -1,0 +1,169 @@
+# One entry per tool or dataset. Fields are explained in data/README.md.
+
+- id: gguf-radar
+  name: gguf-radar
+  url: https://github.com/Root0ne/gguf-radar
+  licence: MIT code; docs, assets and detection rules CC-BY-4.0
+  category: template-audit
+  use: Extracts GGUF chat templates, compares them with the original model and writes clean copies. It
+    never runs the model.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE, LICENSE-ASSETS at commit d2d693c45bf7. Checked against the README.
+  licence_files:
+    LICENSE: df9d25828fd6bcbd985f8eff281252a7417fc837
+    LICENSE-ASSETS: a72eea020a72a01b5574148daf7cb9fdc95139e5
+
+- id: safetensors-explorer
+  name: safetensors_explorer
+  url: https://github.com/EricLBuehler/safetensors_explorer
+  licence: MIT
+  category: template-audit
+  use: Interactive terminal browser for safetensors and GGUF tensors and headers.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 1e4c0d175737. Checked against the README.
+  licence_files:
+    LICENSE: 30edcc14b188655651359323eb9048c08f573094
+
+- id: modelscan
+  name: modelscan
+  url: https://github.com/protectai/modelscan
+  licence: Apache-2.0
+  category: template-audit
+  use: Scans pickle-based, H5, Keras V3 and SavedModel files for unsafe code.
+  note: A baseline only. The source page also listed ONNX; the README does not.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 61fcec9c2a37. Format list read in the README.
+  licence_files:
+    LICENSE: 88eddcc9111bfe59947ef97227954910920bae98
+
+- id: nnsight
+  name: nnsight
+  url: https://github.com/ndif-team/nnsight
+  licence: MIT
+  category: interpretability
+  use: Activation tracing and intervention on PyTorch models, locally or remotely through NDIF.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read LICENSE at commit 362198085a8d. Use and caveat text carried over, not re-checked.
+  licence_files:
+    LICENSE: 2e3d670eb70b05e89b9b76f8e022f5c55314c8a8
+
+- id: transformerlens
+  name: TransformerLens
+  url: https://github.com/TransformerLensOrg/TransformerLens
+  licence: MIT
+  category: interpretability
+  use: Activation patching and circuit analysis on supported architectures.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit baade6f040cf. Checked against the README.
+  licence_files:
+    LICENSE: 0d1ba77b316af43db7eb1ad23b6252c3a7443b26
+
+- id: saelens
+  name: SAELens
+  url: https://github.com/jbloomAus/SAELens
+  licence: MIT
+  category: interpretability
+  use: Trains, loads and analyses sparse autoencoders.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 67c58c7b8da3. Checked against the README.
+  licence_files:
+    LICENSE: 2968c24a32d0b93123609d9f947775886f5c92f4
+
+- id: neuronpedia
+  name: Neuronpedia
+  url: https://github.com/hijohnnylin/neuronpedia
+  licence: Apache-2.0
+  category: interpretability
+  use: Dashboards for SAE features, with steering.
+  note: Releases before the switch to Apache-2.0 stay under MIT (`LICENSE-MIT`).
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE, LICENSE-MIT at commit dc09a040aeb3. README and NOTICE read.
+  licence_files:
+    LICENSE: d645695673349e3947e8e5ae42332d0ac3164cd7
+    LICENSE-MIT: 45d1ac67bd674d7c79e5a055a4b27a07387c9b6e
+
+- id: circuit-tracer
+  name: circuit-tracer
+  url: https://github.com/safety-research/circuit-tracer
+  licence: MIT
+  category: interpretability
+  use: Attribution graphs from cross-layer transcoders.
+  note: Needs a model with pre-trained transcoders.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 61bb62fea3e1. Checked against the README.
+  licence_files:
+    LICENSE: f802a4daeba2949e0a4316cc607ff140bbc19980
+
+- id: heretic
+  name: Heretic
+  url: https://github.com/p-e-w/heretic
+  licence: AGPL-3.0
+  category: weight-edit
+  use: Removes refusals and reduces slop or sycophancy. Uses a TPE optimiser and Arbitrary-Rank Ablation,
+    with KL divergence as a cost.
+  note: '**Archived upstream**: the README says so and points to [issue 601](https://github.com/p-e-w/heretic/issues/601).
+    Do not start new work on it. Copyleft.'
+  status: active
+  upstream: archived
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit cd315cbceb02. Archive notice read in the README (commit of 2026-11-28).
+  licence_files:
+    LICENSE: be3f7b28e564e7dd05eaf59d64adba1a4065ac0e
+
+- id: mergekit
+  name: mergekit
+  url: https://github.com/arcee-ai/mergekit
+  licence: LGPL-3.0
+  category: weight-edit
+  use: 'Merges checkpoints: SLERP, TIES, DARE, task arithmetic and passthrough.'
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read LICENSE at commit add55c029182. Use and caveat text carried over, not re-checked.
+  licence_files:
+    LICENSE: 0a041280bd00a9d068f503b8ee7ce35214bd24a1
+
+- id: repeng
+  name: repeng
+  url: https://github.com/vgel/repeng
+  licence: MIT
+  category: weight-edit
+  use: Control vectors that steer activations at inference time, without changing weights.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 0ba7196d81f7. Checked against the README.
+  licence_files:
+    LICENSE: 5e15ce01e790bd630b7a192501b23320aed0eb0c
+
+- id: obliterate-model
+  name: obliterate-model
+  url: https://github.com/0xSero/obliterate-model
+  licence: MIT
+  category: weight-edit
+  use: Agent skill that removes refusal directions in BF16, FP8, MXFP4 and MoE checkpoints without converting
+    them.
+  note: The README claims no measured loss of intelligence. That is the author's claim; run your own eval.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit f96280920456. Checked against the README.
+  licence_files:
+    LICENSE: 2ddb47631dd807e1b197750163cd1396a962bb66

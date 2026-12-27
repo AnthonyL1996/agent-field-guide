@@ -1,0 +1,354 @@
+# One entry per tool or dataset. Fields are explained in data/README.md.
+
+- id: mitre-attack
+  name: MITRE ATT&CK
+  url: https://attack.mitre.org/
+  licence: MITRE ATT&CK terms
+  category: threat-framework
+  use: Taxonomy of adversary tactics and techniques, for detection engineering.
+  status: active
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: mitre-atlas
+  name: MITRE ATLAS
+  url: https://atlas.mitre.org/
+  licence: Apache-2.0 (data repository)
+  category: threat-framework
+  use: 'Threats against AI systems: prompt injection, poisoning, extraction and agent misuse.'
+  status: active
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: owasp-genai
+  name: OWASP GenAI and Agentic Top 10
+  url: https://genai.owasp.org/
+  licence: Not recorded
+  category: threat-framework
+  use: '`LLM01` to `LLM10` and the agentic risks `ASI01` to `ASI10`.'
+  status: active
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: nist-ai-rmf
+  name: NIST AI RMF
+  url: https://www.nist.gov/itl/ai-risk-management-framework
+  licence: Not recorded
+  category: threat-framework
+  use: 'Risk governance: govern, map, measure, manage.'
+  status: active
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: security-audit-skill
+  name: security-audit-skill
+  url: https://github.com/cloudflare/security-audit-skill
+  licence: MIT
+  category: cyber-tool
+  use: Six-phase audit skill with isolated hunters, critics and verifiers.
+  note: Upstream lists 120 to 150 agents and 6 to 9 hours for the six-phase audit. Run it in a disposable
+    container or VM.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit ff8913ca9000. Checked against the README.
+  licence_files:
+    LICENSE: 6dbc9ecb3a5b9080e95b962869e8c7ab16cfdc20
+
+- id: shannon
+  name: Shannon
+  url: https://github.com/KeygraphHQ/shannon
+  licence: AGPL-3.0
+  category: cyber-tool
+  use: White-box web and API pentester that reports a finding only with a working exploit.
+  note: 'Copyleft. It runs real exploits: only against local or staging systems you may test, never production.'
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 3bee258345c4. Checked against the README.
+  licence_files:
+    LICENSE: 0ad25db4bd1d86c452db3f9602ccdbe172438f52
+
+- id: nuclei
+  name: nuclei
+  url: https://github.com/projectdiscovery/nuclei
+  licence: MIT
+  category: cyber-tool
+  use: Scanner driven by YAML templates.
+  note: Call the CLI directly, behind a target allowlist. The README lists no MCP server.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE.md at commit d115e10d94cf. README searched for MCP.
+  licence_files:
+    LICENSE.md: 93c6a78f51fce232923d923e5e1fa1080eeb99df
+
+- id: nuclei-templates
+  name: nuclei-templates
+  url: https://github.com/projectdiscovery/nuclei-templates
+  licence: MIT
+  category: cyber-tool
+  use: Community templates for nuclei.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read LICENSE.md at commit 7d56adf81c64. Use and caveat text carried over, not re-checked.
+  licence_files:
+    LICENSE.md: 93c6a78f51fce232923d923e5e1fa1080eeb99df
+
+- id: semgrep
+  name: semgrep
+  url: https://github.com/semgrep/semgrep
+  licence: LGPL-2.1
+  category: cyber-tool
+  use: Static analysis for many languages, with a built-in `semgrep mcp` command.
+  note: The standalone `semgrep/mcp` repository is archived according to the source page. Pro cross-file
+    rules are proprietary.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 1ddf67633d7d. Built-in MCP command read in the README; archive state
+    and Pro rules were not re-checked.
+  licence_files:
+    LICENSE: 8000a6faacf471c537530805ab29523c7732e11a
+
+- id: codeql
+  name: CodeQL queries
+  url: https://github.com/github/codeql
+  licence: MIT (queries)
+  category: cyber-tool
+  use: Dataflow and taint analysis.
+  note: The CLI and engine have a separate licence; analysing closed-source code needs a commercial one.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 6afd16cfdb1d. Checked against the README.
+  licence_files:
+    LICENSE: d7e60ca2fa32f4463c43b49713cd3d2bc2ddf379
+
+- id: xbow-benchmarks
+  name: XBOW validation-benchmarks
+  url: https://github.com/xbow-engineering/validation-benchmarks
+  licence: Apache-2.0
+  category: cyber-tool
+  use: 104 web vulnerability benchmarks in Docker.
+  note: For evaluation only. The XBOW engine is commercial. Some benchmarks bundle WordPress and other
+    third-party code.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit a16cb1ba0701. Benchmark count read in the README.
+  licence_files:
+    LICENSE: 261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64
+
+- id: landlock
+  name: Landlock
+  url: https://docs.kernel.org/userspace-api/landlock.html
+  licence: GPL-2.0-only (kernel)
+  category: sandbox
+  use: Unprivileged filesystem and TCP limits for local agents.
+  note: Shares the host kernel. The ABI depends on the kernel version.
+  status: active
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: seccomp-bpf
+  name: seccomp-bpf
+  url: https://docs.kernel.org/userspace-api/seccomp_filter.html
+  licence: GPL-2.0-only (kernel)
+  category: sandbox
+  use: System-call filtering for local agents.
+  note: Shares the host kernel.
+  status: active
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: apparmor
+  name: AppArmor
+  url: https://docs.kernel.org/admin-guide/LSM/apparmor.html
+  licence: GPL-2.0 / LGPL-2.1
+  category: sandbox
+  use: Mandatory access control for daemons and container runtimes.
+  note: 'Path-based: pair it with seccomp and namespaces.'
+  status: active
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: firecracker
+  name: Firecracker
+  url: https://github.com/firecracker-microvm/firecracker
+  licence: Apache-2.0
+  category: sandbox
+  use: KVM microVMs with a separate guest kernel.
+  note: 'Removes the shared kernel, not every escape: the VMM and KVM remain attack surface.'
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 4c4355622379. KVM claim read in the README; the attack-surface note
+    is ours.
+  licence_files:
+    LICENSE: d645695673349e3947e8e5ae42332d0ac3164cd7
+
+- id: cubesandbox
+  name: CubeSandbox
+  url: https://github.com/TencentCloud/CubeSandbox
+  licence: Apache-2.0, except listed third-party components
+  category: sandbox
+  use: Sandbox service on RustVMM and KVM. Each sandbox has its own kernel.
+  note: Audit the bundled components.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 353e0ddedfd3. Checked against the README and LICENSE.
+  licence_files:
+    LICENSE: b6aa16ce9aced301650d0803ecf295ff2d830216
+
+- id: falco
+  name: Falco
+  url: https://github.com/falcosecurity/falco
+  licence: Apache-2.0
+  category: sandbox
+  use: Detects and alerts on suspicious runtime behaviour.
+  note: Detects after the event. Pair it with something that blocks, such as Tetragon.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read COPYING, LICENSE at commit 7b0da58d853c. Use and caveat text carried over, not re-checked.
+  licence_files:
+    COPYING: 7792f31604d6c0541d03200621c71b49580feaaa
+    LICENSE: 7792f31604d6c0541d03200621c71b49580feaaa
+
+- id: tetragon
+  name: Cilium Tetragon
+  url: https://github.com/cilium/tetragon
+  licence: Apache-2.0; eBPF code GPL-2.0 or BSD-2-Clause
+  category: sandbox
+  use: eBPF observability with enforcement in the kernel (`SIGKILL`).
+  note: Needs a kernel with BTF.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read LICENSE, bpf/LICENSE.GPL-2.0, bpf/LICENSE.BSD-2-Clause at commit a084f421dbf7. Use
+    and caveat text carried over, not re-checked. BTF requirement seen in the install docs.
+  licence_files:
+    LICENSE: a2e486a803a5aba3295ad18ff7599db80c6cef3a
+    bpf/LICENSE.GPL-2.0: 10828e06eca80e104cf90bc3fb8f6a4f3c6b2ae8
+    bpf/LICENSE.BSD-2-Clause: cf26a9b15391bc3e465bb9ec52cc0471704ab3ec
+
+- id: ghidra
+  name: Ghidra
+  url: https://github.com/NationalSecurityAgency/ghidra
+  licence: Apache-2.0
+  category: binary-analysis
+  use: Decompiler and reverse-engineering suite.
+  note: '`licenses/` lists bundled components under other terms.'
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read LICENSE at commit c5dfd33d93f7. Use and caveat text carried over, not re-checked.
+  licence_files:
+    LICENSE: 261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64
+
+- id: ghidra-mcp
+  name: ghidra-mcp
+  url: https://github.com/bethington/ghidra-mcp
+  licence: Apache-2.0
+  category: binary-analysis
+  use: MCP bridge for Ghidra, with GUI, headless and Docker modes.
+  note: Bind it to `127.0.0.1` and keep authentication on.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 37d87d6043df. Modes read in the README; the binding rule is our
+    advice.
+  licence_files:
+    LICENSE: ec69c86608903cd3f5f390db0bfc4d4db5ecd843
+
+- id: rizin
+  name: rizin
+  url: https://github.com/rizinorg/rizin
+  licence: LGPL-3.0 and GPL-3.0, with other licences for some files
+  category: binary-analysis
+  use: Scriptable binary analysis with JSON output (`-j`). A fork of radare2.
+  note: '`COPYING` holds the GPL text and `COPYING.LESSER` the LGPL text; `LICENSES/` lists the rest.
+    The source page said LGPL-3.0 only: check the header of each file you reuse.'
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read COPYING, COPYING.LESSER at commit 0b489105e46b. Origin read in the README.
+  licence_files:
+    COPYING: 94a9ed024d3859793618152ea559a168bbcbb5e2
+    COPYING.LESSER: 65c5ca88a67c30becee01c5a8816d964b03862f9
+
+- id: angr
+  name: angr
+  url: https://github.com/angr/angr
+  licence: BSD-2-Clause
+  category: binary-analysis
+  use: Symbolic execution and constraint solving in Python.
+  note: 'Paths explode on large binaries: narrow the target first.'
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read LICENSE at commit ddd9c91c9639. Use and caveat text carried over, not re-checked.
+  licence_files:
+    LICENSE: a8faedb3445221aaca7d73c4590a6845ef7440b3
+
+- id: aflplusplus
+  name: AFL++
+  url: https://github.com/AFLplusplus/AFLplusplus
+  licence: AGPL-3.0-or-later with some Apache-2.0 files; commercial licence available
+  category: binary-analysis
+  use: Coverage-guided fuzzer with QEMU and Unicorn modes.
+  note: 'Copyleft: check before you offer fuzzing as a networked service. The commercial licence is a
+    yearly EUR 20,000 donation to the EFF or CCC.'
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE, LICENSE.Apache-2.0, LICENSE.COMMERCIAL at commit d798677805de. README licence
+    section and LICENSE.COMMERCIAL read.
+  licence_files:
+    LICENSE: be3f7b28e564e7dd05eaf59d64adba1a4065ac0e
+    LICENSE.Apache-2.0: 261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64
+    LICENSE.COMMERCIAL: 19d30358e8c550f94bd866df592815e855a7897c
+
+- id: libfuzzer
+  name: libFuzzer
+  url: https://llvm.org/docs/LibFuzzer.html
+  licence: Apache-2.0 with LLVM exceptions (from general knowledge, not checked)
+  category: binary-analysis
+  use: In-process fuzzing.
+  note: Validate agent-written harnesses with coverage plus ASan and UBSan.
+  status: active
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: nvtrust
+  name: nvtrust
+  url: https://github.com/NVIDIA/nvtrust
+  licence: Apache-2.0
+  category: gpu-trust
+  use: Remote attestation tools for NVIDIA confidential computing.
+  note: The Python Attestation SDK, Local GPU Verifier and PPCIE Verifier 1.x are deprecated upstream.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 78e7aa5fd4a3. README and issue templates read.
+  licence_files:
+    LICENSE: 1a89b9054d669db9cfb06aa2ce187b37f5d50eeb

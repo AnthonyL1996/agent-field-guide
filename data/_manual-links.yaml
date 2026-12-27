@@ -1,0 +1,6 @@
+# Links that the remote check cannot test, for example because the site blocks scripts.
+# They are listed in every report under "Check by hand" and never count as a pass.
+# Add one only after the weekly run has shown it as unknown several times:
+# - url: https://example.com/page
+#   reason: Returns 403 to scripts; opened by hand on YYYY-MM-DD
+[]

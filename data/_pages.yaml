@@ -1,0 +1,86 @@
+# Which catalogue page each category appears on, and in which order.
+# Parked entries always go to catalogue/parked.md, whatever their category.
+- page: orchestrators
+  title: Coding orchestrators
+  intro: >-
+    Inclusion is not an endorsement. For help with choosing, see
+    [Choosing an orchestrator](../guides/choosing-an-orchestrator.md).
+  sections:
+    orchestrator-board: Async boards and org charts
+    orchestrator-dag: Deterministic workflows with agents
+    orchestrator-worktree: Worktree multiplexers
+    orchestrator-harness: Minimal and sandboxed harnesses
+- page: runtimes-and-evals
+  title: Durable runtimes, data and eval tools
+  intro: >-
+    Runtimes are for custom research, eval and data pipelines that must survive restarts. Try a plain
+    script with Git as its state first. Whatever you pick, log tokens, cost, tool errors and outcome per run.
+  sections:
+    durable-runtime: Durable runtimes
+    data-eval: Data and eval tools
+- page: integrations
+  title: Protocols and integrations
+  intro: >-
+    Never give an agent raw OAuth access to an aggregator that holds personal, cloud and finance tokens.
+    Expose narrow webhook endpoints with a validated schema instead. See
+    [Protocols](../guides/protocols.md) and [Integrations](../guides/integrations.md).
+  sections:
+    protocol: Protocols
+    aggregator: Integration aggregators
+    infra: Infrastructure
+    inbox: Email for agents
+    notes: Notes
+    social-search: Social media and search
+- page: training-data
+  title: Training data and environments
+  intro: >-
+    Read [Rules for training data](../guides/training-data-rules.md) first. Watch for non-commercial (`NC`),
+    share-alike (`SA`), copyleft and gated sources.
+  sections:
+    data-swe: Software engineering
+    data-cyber: Cybersecurity
+    data-math: Data science, mathematics and formal reasoning
+    data-hdl: Electronics design
+- page: model-tools
+  title: Model inspection and editing tools
+  intro: >-
+    See [Model introspection](../guides/model-introspection.md) and
+    [Model adaptation](../guides/model-adaptation.md).
+  sections:
+    template-audit: Chat-template and checkpoint audit
+    interpretability: Interpretability and activation tracing
+    weight-edit: Weight editing, merging and steering
+- page: security-tools
+  title: Security tools
+  intro: >-
+    For authorised testing and defence only. See [Cybersecurity](../guides/cybersecurity.md) and
+    [Server hardening](../guides/gpu-server-hardening.md).
+  sections:
+    threat-framework: Threat models and frameworks
+    cyber-tool: Offensive and defensive tools
+    sandbox: Kernel, sandbox and runtime enforcement
+    binary-analysis: Binary analysis and fuzzing
+    gpu-trust: GPU attestation
+- page: inference
+  title: Local inference
+  intro: >-
+    See [Hardware tiers](../guides/self-hosting-hardware.md) and [Serving](../guides/self-hosting-serving.md).
+  sections:
+    serving: Serving, offload and benchmarks
+    model: Models named in the guides
+- page: parked
+  title: Parked, not maintained
+  intro: >-
+    **These entries are parked. Nobody maintains them, and the age warning skips them.** They stay here so that
+    nothing is lost. Check every fact yourself before you use one. For banks and brokers: use
+    read-only keys, keep withdrawals and trading off, develop against paper trading, and put every live order
+    or transfer behind a deterministic risk engine and a human confirmation outside the agent.
+    GoCardless Bank Account Data (formerly Nordigen) is
+    [closed to new registrations](https://docs.firefly-iii.org/how-to/data-importer/import/gocardless/)
+    according to the Firefly III documentation.
+  sections:
+    banking: Bank account data
+    broker: Brokers and market data
+    firmware-hardware: Firmware and hardware lab
+    rf-sensing: RF and WiFi sensing data
+    materials: Materials physics data

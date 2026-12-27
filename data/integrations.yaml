@@ -1,0 +1,267 @@
+# One entry per tool or dataset. Fields are explained in data/README.md.
+
+- id: mcp-servers
+  name: MCP reference servers
+  url: https://github.com/modelcontextprotocol/servers
+  licence: Apache-2.0 for new code; MIT for contributions not yet relicensed; docs CC-BY-4.0
+  category: protocol
+  use: Reference servers for the Model Context Protocol.
+  note: Upstream calls them educational examples, not production-ready.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit aeb33c4a7f97. Licence transition text read in full.
+  licence_files:
+    LICENSE: 4a93985763241755401a10678395303de4e720ba
+
+- id: fastmcp
+  name: FastMCP
+  url: https://github.com/PrefectHQ/fastmcp
+  licence: Apache-2.0
+  category: protocol
+  use: Python framework for building MCP servers.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read LICENSE at commit 8d21fa37b8e0. Use and caveat text carried over, not re-checked.
+  licence_files:
+    LICENSE: f49a4e16e68b128803cc2dcea614603632b04eac
+
+- id: a2a
+  name: A2A
+  url: https://github.com/a2aproject/A2A
+  licence: Apache-2.0
+  category: protocol
+  use: Agent-to-agent delegation through Agent Cards. A Linux Foundation project (Agentic AI Foundation).
+  note: 'Tag `v1.0.1` exists. Our opinion: more than a solo or homelab setup needs; use local subagents
+    or plain HTTP.'
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit bdd9c9edfaeb. Governance read in the README; tag seen with git ls-remote.
+  licence_files:
+    LICENSE: d645695673349e3947e8e5ae42332d0ac3164cd7
+
+- id: ag-ui
+  name: AG-UI
+  url: https://github.com/ag-ui-protocol/ag-ui
+  licence: MIT
+  category: protocol
+  use: 'Event stream between agents and user interfaces: 31 event types over HTTP with SSE or Protobuf,
+    plus interrupts for human approval.'
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 803a026ad70a. Checked against the README.
+  licence_files:
+    LICENSE: b77bf2ab726c6e7cb5a81a9d3b7dc38266ebfd3d
+
+- id: activepieces
+  name: Activepieces
+  url: https://github.com/activepieces/activepieces
+  licence: MIT core; `packages/ee/` and `packages/server/api/src/app/ee` proprietary
+  category: aggregator
+  use: Self-hosted or cloud automation.
+  note: 'Cloud free plan: 1,000 credits a month, up to 5 users. That the self-hosted Community Edition
+    is unmetered was not confirmed.'
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 21950f9dd42a. Cloud limits read on activepieces.com/pricing on 2026-12-27.
+  licence_files:
+    LICENSE: 73e0a2f7acf13c780655de40183b06a0a93e091b
+
+- id: n8n
+  name: n8n
+  url: https://github.com/n8n-io/n8n
+  licence: Sustainable Use License; `.ee.` files need an enterprise licence
+  category: aggregator
+  use: Self-hosted or cloud automation.
+  note: 'Fair-code, not OSI open source. Unverified: self-hosting has unlimited runs without SSO or Git
+    sync, and the cloud costs about EUR 20 a month.'
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read LICENSE.md at commit e6850bf6a362. Use and caveat text carried over, not re-checked.
+  licence_files:
+    LICENSE.md: f85f59baa906530c26cee26e0c9ddd6bd5f86dbd
+
+- id: composio
+  name: Composio
+  url: https://github.com/ComposioHQ/composio
+  licence: MIT for the SDK only; the backend is a proprietary service
+  category: aggregator
+  use: Hosted connectors for agents.
+  note: 'Free plan: 10,000 tool calls a month (the source page said 100k). Self-hosting is on the Enterprise
+    plan only.'
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 0d8e73bbcbcf. Plan limits read on composio.dev/pricing on 2026-12-27.
+  licence_files:
+    LICENSE: 61479ac154a8e5b534361973fdfa0cce3775de9d
+
+- id: pipedream
+  name: Pipedream
+  url: https://pipedream.com
+  licence: Proprietary service
+  category: aggregator
+  use: Cloud automation.
+  note: 'Cloud only. Unverified: small free tier, paid plans from about USD 20 to 99 a month across Pipedream
+    and Zapier.'
+  status: active
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: zapier
+  name: Zapier
+  url: https://zapier.com
+  licence: Proprietary service
+  category: aggregator
+  use: Cloud automation.
+  note: 'Cloud only. Unverified: small free tier, paid plans from about USD 20 to 99 a month across Pipedream
+    and Zapier.'
+  status: active
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: mcp-server-cloudflare
+  name: mcp-server-cloudflare
+  url: https://github.com/cloudflare/mcp-server-cloudflare
+  licence: Apache-2.0
+  category: infra
+  use: Cloudflare MCP servers, also hosted for remote OAuth clients.
+  note: In a shell agent prefer the `cf` or `wrangler` CLI. Scope API tokens per zone and resource.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read LICENSE at commit a21972e21928. Use and caveat text carried over, not re-checked.
+  licence_files:
+    LICENSE: 1b5ec8b78e237b5c3b3d812a7c0a6589d0f7161d
+
+- id: terraform-provider-proxmox
+  name: terraform-provider-proxmox
+  url: https://github.com/bpg/terraform-provider-proxmox
+  licence: MPL-2.0
+  category: infra
+  use: Terraform and OpenTofu provider for Proxmox VE.
+  note: Put changes behind a reviewed plan. For inspection use a read-only `PVEAPIToken` with the `PVEAuditor`
+    role.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read LICENSE at commit ca7d3de63081. Use and caveat text carried over, not re-checked.
+  licence_files:
+    LICENSE: a612ad9813b006ce81d1ee438dd784da99a54007
+
+- id: github-mcp-server
+  name: github-mcp-server
+  url: https://github.com/github/github-mcp-server
+  licence: MIT
+  category: infra
+  use: GitHub over MCP.
+  note: Prefer `gh` in a shell agent. Use `--read-only`, which skips write tools even when they are requested
+    by name.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit abadc771cdad. Flag behaviour read in the README.
+  licence_files:
+    LICENSE: 9a9cc50d37ea399f7ccc2f14b6c6d4cc4de02efc
+
+- id: kubernetes-mcp-server
+  name: kubernetes-mcp-server
+  url: https://github.com/containers/kubernetes-mcp-server
+  licence: Apache-2.0
+  category: infra
+  use: Kubernetes over MCP.
+  note: Prefer `kubectl` in a shell agent. Use a read-only ServiceAccount that cannot read `secrets`.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read LICENSE at commit 04c50dcf5ee1. Use and caveat text carried over, not re-checked.
+  licence_files:
+    LICENSE: 261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64
+
+- id: resend
+  name: Resend
+  url: https://resend.com
+  licence: Proprietary service
+  category: inbox
+  use: Email sending API.
+  note: 'Unverified: free tier of 3,000 emails a month and 100 a day.'
+  status: active
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: agentmail
+  name: AgentMail
+  url: https://agentmail.to
+  licence: Proprietary service
+  category: inbox
+  use: Inboxes for agents.
+  note: 'Unverified: free tier of 3 inboxes and 3,000 emails a month.'
+  status: active
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: siyuan
+  name: SiYuan
+  url: https://github.com/siyuan-note/siyuan
+  licence: AGPL-3.0
+  category: notes
+  use: Self-hosted notes.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read LICENSE at commit 44355b20959f. Use and caveat text carried over, not re-checked.
+  licence_files:
+    LICENSE: bae94e189e62df1b8d5bd11435d954b25bee9d7b
+
+- id: memos
+  name: Memos
+  url: https://github.com/usememos/memos
+  licence: MIT
+  category: notes
+  use: Self-hosted notes.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit d45e355dfd0b. Checked against the README.
+  licence_files:
+    LICENSE: ad324eef282c58316ff9dfc8ed5086d120a2311c
+
+- id: postiz
+  name: Postiz
+  url: https://github.com/gitroomhq/postiz-app
+  licence: AGPL-3.0
+  category: social-search
+  use: Social media scheduler with an API and an MCP server.
+  note: 'Use it as a draft-only buffer: a person publishes.'
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit aaa3f5566e93. API and MCP support read in the README.
+  licence_files:
+    LICENSE: 24fd22792bf887200be9e1388c7b9d4782c6b3b2
+
+- id: searxng
+  name: SearXNG
+  url: https://github.com/searxng/searxng
+  licence: AGPL-3.0
+  category: social-search
+  use: Self-hosted metasearch with JSON output.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read LICENSE at commit 34c191342322. Use and caveat text carried over, not re-checked.
+  licence_files:
+    LICENSE: dba13ed2ddf783ee8118c6a581dbf75305f816a3

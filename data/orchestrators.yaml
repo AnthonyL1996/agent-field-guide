@@ -1,0 +1,143 @@
+# One entry per tool or dataset. Fields are explained in data/README.md.
+
+- id: multica
+  name: Multica
+  url: https://github.com/multica-ai/multica
+  licence: 'Multica License: Apache-2.0 plus conditions; `ee/` separate terms'
+  category: orchestrator-board
+  use: Async Kanban board. Go, Next.js and Postgres with a host daemon that drives 31 agent CLIs.
+  note: 'Source-available, not open source: no hosted service for third parties and no removal of branding.
+    [No built-in sandbox](https://github.com/multica-ai/multica/blob/main/apps/docs/content/docs/security-model.mdx):
+    by default Codex runs with `danger-full-access` and Claude Code with `bypassPermissions`, so wrap
+    the daemon in a VM or container. Set `DO_NOT_TRACK=1` on the API server. Local models only indirectly,
+    through `opencode`, `dsh` or `pi`.'
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 568ef1a0b7d0. Sandbox, telemetry and CLI-count claims read in the
+    README and security-model.mdx; the local-model route was not re-checked.
+  licence_files:
+    LICENSE: 23b26093cdd492e8198b6c12e371ca51df1c237b
+
+- id: paperclip
+  name: Paperclip
+  url: https://github.com/paperclipai/paperclip
+  licence: MIT
+  category: orchestrator-board
+  use: Org chart of agents with budgets and heartbeat adapters across external CLIs. Backed by Postgres
+    (embedded by default).
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 50ddda90425b. Use text checked against the README.
+  licence_files:
+    LICENSE: a63594a5150d0ae00c3ddc36b61fa8f708c3ca8c
+
+- id: loopforge
+  name: LoopForge
+  url: https://github.com/Tencent/LoopForge
+  licence: MIT, except listed third-party components
+  category: orchestrator-dag
+  use: Workflows of agent, script and human-gate nodes. Base-URL support for other agent CLIs.
+  note: 'The default Compose install starts sandboxes through the host Docker socket, which controls the
+    host: trusted teams only. The separate LoopForge Local CLI is deprecated upstream.'
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit e66fbac189bb. Caveats read in the README.
+  licence_files:
+    LICENSE: 3d01ea41d01fdd803fe769d71cdcafe086bc243a
+
+- id: windmill
+  name: Windmill
+  url: https://github.com/windmill-labs/windmill
+  licence: AGPL-3.0 core; Apache-2.0 clients; `enterprise` code proprietary
+  category: orchestrator-dag
+  also_in:
+  - aggregator
+  use: General workflow runner in Rust on Postgres, with worker sandboxes, OpenAI-compatible and vLLM
+    steps, and approval pauses.
+  note: 'Only a build without the `enterprise` flag is open source; the Community Edition images on GHCR
+    also contain proprietary code. Free self-hosting: unlimited runs, 50 users in total, 10 with SSO.'
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE, LICENSE-AGPL, LICENSE-APACHE at commit dc1bfc394f37. Free limits read on
+    windmill.dev/pricing (copy of 2026-12-26). The sandbox and vLLM claims were not re-checked.
+  licence_files:
+    LICENSE: 7e682e7dd1847ade63925074626bdb2a49c1e627
+    LICENSE-AGPL: 0ad25db4bd1d86c452db3f9602ccdbe172438f52
+    LICENSE-APACHE: b271f17a843cd615e7803289abeb6ae25fc7d523
+
+- id: t3code
+  name: t3code
+  url: https://github.com/pingdotgg/t3code
+  licence: MIT (source code only)
+  category: orchestrator-worktree
+  use: Runs agents in several local or remote Git worktrees, with mobile approval.
+  note: Public forks must use their own name and branding. No container sandbox by default. Local models
+    only indirectly, through `opencode` or `pi`.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit d7df40d5ceaa. Branding rule read in the README; sandbox and local-model
+    text was not re-checked.
+  licence_files:
+    LICENSE: 55ee675bb1de9e580b69f3dd68684df2a4dffba7
+
+- id: orca
+  name: Orca
+  url: https://github.com/stablyai/orca
+  licence: MIT
+  category: orchestrator-worktree
+  use: Runs agents in several local or remote Git worktrees, with a mobile app.
+  note: No container sandbox by default. Local models only indirectly, through `opencode` or `pi`.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read LICENSE at commit 590345048721. Use and caveat text carried over, not re-checked.
+  licence_files:
+    LICENSE: fbf46fc17dacb1f65e03e2b6290eb53ba94b149d
+
+- id: opencode
+  name: OpenCode
+  url: https://github.com/anomalyco/opencode
+  licence: MIT
+  category: orchestrator-harness
+  use: Agent harness that can point at a local vLLM or SGLang server.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read LICENSE at commit ecd8d6463148. Use and caveat text carried over, not re-checked.
+  licence_files:
+    LICENSE: 6439474beed8e0271df9862eff97ffd70ec2464c
+
+- id: mini-swe-agent
+  name: mini-swe-agent
+  url: https://github.com/SWE-agent/mini-swe-agent
+  licence: MIT
+  category: orchestrator-harness
+  use: Bash-only agent. It does not need the tool-calling interface, so malformed JSON tool calls are
+    not an issue.
+  note: 'Runs locally unless you choose a sandbox: Docker, Podman or Bubblewrap.'
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE.md at commit eea7bc9f9c5e. Checked against the README.
+  licence_files:
+    LICENSE.md: 503821c9dbe06f13a48e54088eb6cd203adb407f
+
+- id: openhands
+  name: OpenHands
+  url: https://github.com/OpenHands/OpenHands
+  licence: MIT
+  category: orchestrator-harness
+  use: Agent harness and UI that can connect to agents in Docker containers or VMs.
+  note: Runs on the host without a sandbox by default; choose the Docker option. The source page also
+    claimed Kubernetes sandboxes; not confirmed.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 85ee9221e6d0. Checked against the README.
+  licence_files:
+    LICENSE: f6f60f52368bcc96f82fbe59ec65049c2c3af9db

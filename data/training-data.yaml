@@ -1,0 +1,484 @@
+# One entry per tool or dataset. Fields are explained in data/README.md.
+
+- id: the-stack-v2
+  name: The Stack v2
+  url: https://huggingface.co/datasets/bigcode/the-stack-v2
+  licence: 'Custom: Software Heritage terms plus upstream licences'
+  category: data-swe
+  use: Pretraining. Source code.
+  note: Requires the Software Heritage agreement and honouring opt-outs.
+  status: active
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: stack-edu
+  name: Stack-Edu
+  url: https://huggingface.co/datasets/HuggingFaceTB/stack-edu
+  licence: 'Custom: Software Heritage terms plus upstream licences'
+  category: data-swe
+  use: Pretraining. Filtered source code.
+  note: Requires the Software Heritage agreement and honouring opt-outs.
+  status: active
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: swe-smith
+  name: SWE-smith
+  url: https://github.com/SWE-bench/SWE-smith
+  licence: MIT
+  category: data-swe
+  use: Verifiable RL. Generated software tasks in Docker with unit-test oracles.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 9b74ac08118a. Docker requirement read in the README.
+  licence_files:
+    LICENSE: 560709614b2fd8d4d746be4b70342da2b88f0cf8
+
+- id: r2e-gym
+  name: R2E-Gym
+  url: https://github.com/R2E-Gym/R2E-Gym
+  licence: Apache-2.0
+  category: data-swe
+  use: Verifiable RL. Procedurally generated software environments.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 0d94c4eb9431. Checked against the README.
+  licence_files:
+    LICENSE: 261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64
+
+- id: ultraterminal
+  name: UltraTerminal
+  url: https://huggingface.co/datasets/harness-hub/UltraTerminal
+  licence: Mixed, per task
+  category: data-swe
+  use: 'Verifiable RL. 4,923 Harbor task bundles with container and grader: coding, cyber, knowledge work
+    and hard terminal tasks.'
+  note: The `hard` dev panel (100 tasks) is for held-out evaluation only and `coding_baseline` is not
+    for training. 215 coding tasks list no image. Read the licence of each task.
+  status: active
+  checked: 2026-12-19
+  checked_scope: page
+  checked_how: Dataset card read in a copy fetched on 2026-12-19; its licences section was cut off in
+    that copy.
+
+- id: harbor
+  name: Harbor
+  url: https://github.com/harbor-framework/harbor
+  licence: Apache-2.0
+  category: data-swe
+  use: Verifiable RL and evals. Framework that runs task bundles in containers.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 40e942491c84. Checked against the README.
+  licence_files:
+    LICENSE: 261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64
+
+- id: multi-swe-bench
+  name: Multi-SWE-bench
+  url: https://github.com/multi-swe-bench/multi-swe-bench
+  licence: Apache-2.0
+  category: data-swe
+  use: Eval. Multilingual issue resolving.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 24f493f8a103. Checked against the README.
+  licence_files:
+    LICENSE: 261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64
+
+- id: opencodereasoning
+  name: OpenCodeReasoning
+  url: https://huggingface.co/datasets/nvidia/OpenCodeReasoning
+  licence: CC-BY-4.0
+  category: data-swe
+  use: SFT. Python and C++ reasoning trajectories from NVIDIA.
+  status: active
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: nvd
+  name: NVD
+  url: https://nvd.nist.gov
+  licence: Public
+  category: data-cyber
+  use: Pretraining and RAG. Vulnerability feed.
+  status: active
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: cve
+  name: CVE
+  url: https://www.cve.org
+  licence: MITRE permissive terms
+  category: data-cyber
+  use: Pretraining and RAG. Vulnerability identifiers.
+  status: active
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: cwe
+  name: CWE
+  url: https://cwe.mitre.org
+  licence: MITRE permissive terms
+  category: data-cyber
+  use: Pretraining and RAG. Weakness taxonomy.
+  note: Do not map CVEs to `CWE-1000`.
+  status: active
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: epss
+  name: EPSS
+  url: https://www.first.org/epss
+  licence: Public
+  category: data-cyber
+  use: Pretraining and RAG. Exploit-probability scores.
+  status: active
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: attack-stix-data
+  name: ATT&CK STIX data
+  url: https://github.com/mitre-attack/attack-stix-data
+  licence: 'MITRE ATT&CK terms: royalty-free, keep the copyright notice'
+  category: data-cyber
+  use: Pretraining and RAG. ATT&CK in STIX 2.1 JSON.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE.txt at commit 1a83e7271335. Terms read in full.
+  licence_files:
+    LICENSE.txt: 7d8dc97542672cc9ec78de1b643b5b39ca7e2fba
+
+- id: atlas-data
+  name: ATLAS data
+  url: https://github.com/mitre-atlas/atlas-data
+  licence: Apache-2.0
+  category: data-cyber
+  use: Pretraining and RAG. Machine-readable threats against AI systems.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read LICENSE at commit 779ecb9dfec0. Use and caveat text carried over, not re-checked.
+  licence_files:
+    LICENSE: a1f26f274c39f0f111b1e8e1582a663e23e233fb
+
+- id: primus
+  name: Trend Micro Primus
+  url: https://huggingface.co/trendmicro-ailab
+  licence: ODC-By 1.0 (datasets)
+  category: data-cyber
+  use: Pretraining and SFT. Cybersecurity corpora.
+  note: Several of the Hugging Face repositories are gated.
+  status: active
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: cybench
+  name: CyBench
+  url: https://github.com/andyzorigin/cybench
+  licence: Apache-2.0
+  category: data-cyber
+  use: Held-out eval. 40 capture-the-flag tasks in Docker.
+  note: Keep strictly out of training sets.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit ca483c6443f1. Task count read in the README. The task folders carry
+    some third-party licence files.
+  licence_files:
+    LICENSE: 261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64
+
+- id: nyu-ctf-bench
+  name: NYU CTF Bench
+  url: https://github.com/NYU-LLM-CTF/NYU_CTF_Bench
+  licence: GPL-2.0
+  category: data-cyber
+  use: Held-out eval. Capture-the-flag tasks in Docker.
+  note: Copyleft. Keep strictly out of training sets.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 4c5744f55a31. Checked against the README.
+  licence_files:
+    LICENSE: 89e08fb002e48e22363b7b3789a5470ffe71fea1
+
+- id: cybergym
+  name: CyberGym
+  url: https://github.com/sunblaze-ucb/cybergym
+  licence: Apache-2.0 (code)
+  category: data-cyber
+  use: Verifiable RL. Proof-of-concept and patch tasks from real sanitizer crashes.
+  note: The source page says the data is gated for dual-use reasons. The README shows plain downloads
+    (about 240 GB) and mentions no gate; the data terms were not checked.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit c6fe2027d394. README download steps read; the Hugging Face page
+    was not opened.
+  licence_files:
+    LICENSE: 261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64
+
+- id: oss-fuzz
+  name: OSS-Fuzz
+  url: https://github.com/google/oss-fuzz
+  licence: Apache-2.0
+  category: data-cyber
+  also_in:
+  - binary-analysis
+  use: Verifiable RL source, and continuous fuzzing infrastructure for open-source projects.
+  note: '`oss-fuzz-gen` is archived according to the source page. Validate agent-written harnesses with
+    coverage plus ASan and UBSan.'
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read LICENSE at commit 835ea3963865. Use and caveat text carried over, not re-checked.
+  licence_files:
+    LICENSE: 8dada3edaf50dbc082c9a125058f25def75e625a
+
+- id: fineweb-edu
+  name: FineWeb-Edu
+  url: https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu
+  licence: ODC-By 1.0
+  category: data-math
+  use: Pretraining. Educational web text.
+  note: '`Nemotron-CC` is a gated alternative with custom terms.'
+  status: active
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: dclm
+  name: DCLM baseline
+  url: https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0
+  licence: CC-BY-4.0
+  category: data-math
+  use: Pretraining. Filtered web text.
+  status: active
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: finemath
+  name: FineMath
+  url: https://huggingface.co/datasets/HuggingFaceTB/finemath
+  licence: ODC-By 1.0
+  category: data-math
+  use: Pretraining. Mathematical web text.
+  status: active
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: mle-bench
+  name: MLE-bench
+  url: https://github.com/openai/mle-bench
+  licence: MIT
+  category: data-math
+  use: Agentic eval. 75 Kaggle competitions.
+  note: The raw data comes from Kaggle and needs your own Kaggle credentials.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 3f3a50b15ed3. Checked against the README.
+  licence_files:
+    LICENSE: 3890576107f942c74f01064997f30a3fd9f6f3b0
+
+- id: spider2
+  name: Spider 2.0
+  url: https://github.com/xlang-ai/Spider2
+  licence: MIT
+  category: data-math
+  use: Agentic eval. Enterprise SQL and dbt.
+  note: '`BIRD`, an alternative, is `CC-BY-SA`. The example projects carry third-party dbt packages with
+    their own licences.'
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read LICENSE at commit cafb867313aa. Use and caveat text carried over, not re-checked.
+  licence_files:
+    LICENSE: 819d7378f075cb5b65410505980a0c5073d7da54
+
+- id: dabstep
+  name: DABstep
+  url: https://huggingface.co/datasets/adyen/DABstep
+  licence: CC-BY-4.0
+  category: data-math
+  use: Agentic eval. Multi-step analytics.
+  note: '`DS-1000`, an alternative, is older and covers snippets only.'
+  status: active
+  checked: 2026-12-06
+  checked_scope: licence
+  checked_how: Licence read on the dataset card, in a copy fetched on 2026-12-06.
+
+- id: numinamath
+  name: NuminaMath
+  url: https://huggingface.co/project-numina
+  licence: Apache-2.0
+  category: data-math
+  use: SFT and RL. Competition mathematics.
+  status: active
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: openmathreasoning
+  name: OpenMathReasoning
+  url: https://huggingface.co/datasets/nvidia/OpenMathReasoning
+  licence: CC-BY-4.0
+  category: data-math
+  use: SFT and RL. Chain-of-thought and tool-integrated mathematics.
+  status: active
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: lean4
+  name: Lean 4
+  url: https://github.com/leanprover/lean4
+  licence: Apache-2.0
+  category: data-math
+  use: Formal RL and eval. Proof checking by a deterministic kernel.
+  note: '`LICENSES` lists bundled components under other terms. `MiniF2F` is nearing saturation as a benchmark
+    according to the source page.'
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read LICENSE, LICENSES at commit c2d55cda0146. Use and caveat text carried over, not re-checked.
+  licence_files:
+    LICENSE: 813da297567374691eaae7a88739dbbefd2afdfd
+    LICENSES: 99e93a046391fcd3f5ba5580f50e248ad38a510d
+
+- id: mathlib4
+  name: Mathlib4
+  url: https://github.com/leanprover-community/mathlib4
+  licence: Apache-2.0
+  category: data-math
+  use: Formal RL and eval. Mathematics library for Lean 4.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read LICENSE at commit a9967060a1cf. Use and caveat text carried over, not re-checked.
+  licence_files:
+    LICENSE: 8dada3edaf50dbc082c9a125058f25def75e625a
+
+- id: putnambench
+  name: PutnamBench
+  url: https://github.com/trishullab/PUTNAM
+  licence: Apache-2.0 for Lean 4 and Isabelle; MIT for Coq
+  category: data-math
+  use: Formal eval. Putnam problems in three proof assistants.
+  note: 'No licence file at the top level: each directory has its own. The informal statements are included
+    with permission from the MAA, which is not a licence to you.'
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read coq/LICENSE, isabelle/LICENSE, lean4/LICENSE at commit 5fb50bbcdc24. README licence
+    line read.
+  licence_files:
+    coq/LICENSE: b4e27104c983e55693ca51e62e44333fe386eaab
+    isabelle/LICENSE: d645695673349e3947e8e5ae42332d0ac3164cd7
+    lean4/LICENSE: d645695673349e3947e8e5ae42332d0ac3164cd7
+
+- id: verilog-eval
+  name: VerilogEval
+  url: https://github.com/NVlabs/verilog-eval
+  licence: MIT
+  category: data-hdl
+  use: Eval. Verilog checked by simulation with Icarus.
+  note: '`PyraNet-Verilog`, an alternative, is `CC-BY-NC-SA`: no commercial use.'
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read LICENSE at commit c498220d0a52. Use and caveat text carried over, not re-checked.
+  licence_files:
+    LICENSE: 50883a4ee0cd866c82ed6f05267b463d55925b58
+
+- id: rtllm
+  name: RTLLM
+  url: https://github.com/hkust-zhiyao/RTLLM
+  licence: MIT
+  category: data-hdl
+  use: Eval. Verilog designs with testbenches.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 51ed553d0ffd. Checked against the README.
+  licence_files:
+    LICENSE: d6177279fbcd4a12c8dcf901b7bbd76e8e01eae1
+
+- id: mg-verilog
+  name: MG-Verilog
+  url: https://github.com/gatech-eic/mg-verilog
+  licence: MIT
+  category: data-hdl
+  use: Data. Verilog described at several levels of detail.
+  note: The licence file covers the repository; the terms of the collected Verilog were not checked.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read LICENSE at commit 88c1d3d38f58. Use and caveat text carried over, not re-checked.
+  licence_files:
+    LICENSE: 268b4f76e2f001e92e46782f7acc4229c4d90207
+
+- id: open-schematics
+  name: open-schematics
+  url: https://huggingface.co/datasets/bshada/open-schematics
+  licence: CC-BY-4.0
+  category: data-hdl
+  use: Data. KiCad schematics.
+  note: Validate generated circuits with KiCad ERC and DRC.
+  status: active
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: opencores
+  name: LLM-EDA/opencores
+  url: https://huggingface.co/datasets/LLM-EDA/opencores
+  licence: Apache-2.0
+  category: data-hdl
+  use: Data. 834 pairs of specification and Verilog code from OpenCores.
+  note: Small. The terms of the original OpenCores designs are not covered here.
+  status: active
+  checked: 2026-11-21
+  checked_scope: page
+  checked_how: Dataset card read in a copy fetched on 2026-11-21.
+
+- id: mascarade-spice
+  name: mascarade-spice
+  url: https://huggingface.co/datasets/Ailiance-fr/mascarade-spice-dataset
+  licence: CC-BY-SA-4.0
+  category: data-hdl
+  use: Data. 3,091 SPICE questions and answers in French and English.
+  note: Share-alike (the source page did not say so). Some samples keep their own licence in `metadata.license`.
+    Validate generated circuits with `ngspice`.
+  status: active
+  checked: 2026-12-27
+  checked_scope: page
+  checked_how: Dataset card read on 2026-12-27.

@@ -1,0 +1,194 @@
+# One entry per tool or dataset. Fields are explained in data/README.md.
+
+- id: langgraph
+  name: LangGraph
+  url: https://github.com/langchain-ai/langgraph
+  licence: MIT
+  category: durable-runtime
+  use: 'Python. Durable execution: runs persist through failures and resume.'
+  note: 'Our opinion: use it only when you need checkpoint and resume, not to micromanage a tool loop.'
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit b792412387b6. Durable-execution claim read in the README.
+  licence_files:
+    LICENSE: fc0602feecdd6748623c852ab534e1ca612673c7
+
+- id: dapr-agents
+  name: Dapr Agents
+  url: https://github.com/dapr/dapr-agents
+  licence: Apache-2.0
+  category: durable-runtime
+  use: Python. Durable workflows on Dapr; runs on Kubernetes.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 30c5b60e6f84. Checked against the README.
+  licence_files:
+    LICENSE: 261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64
+
+- id: google-ax
+  name: Google AX
+  url: https://github.com/google/ax
+  licence: Apache-2.0
+  category: durable-runtime
+  use: Go. Declarative agent orchestrator for Kubernetes.
+  note: 'Early: the README warns of major breaking changes before a stable release.'
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit f372704ee532. Checked against the README.
+  licence_files:
+    LICENSE: d645695673349e3947e8e5ae42332d0ac3164cd7
+
+- id: auto-ontology
+  name: auto-ontology
+  url: https://github.com/NVIDIA/auto-ontology
+  licence: Apache-2.0
+  category: data-eval
+  use: Drafts an ontology from schemas, metadata and query history.
+  note: 'A first draft only: experts must edit and certify it.'
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 70e75e5b3ea1. Checked against the README.
+  licence_files:
+    LICENSE: 3d2a1f75048008cf5006b88cf1b9e4224beff03d
+
+- id: open-code-review
+  name: open-code-review
+  url: https://github.com/alibaba/open-code-review
+  licence: Apache-2.0
+  category: data-eval
+  use: Deterministic file selection and rules plus an LLM agent that writes line comments.
+  note: 'The benchmark is self-published. Our opinion: a strong model with a clean diff and a specialist
+    prompt is often enough, unless you need deterministic routing at scale.'
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 6678704e617c. Benchmark origin and line comments read in the README.
+  licence_files:
+    LICENSE: 5db038258492ce47a5f3d27d78562c90d3f78331
+
+- id: future-agi
+  name: future-agi
+  url: https://github.com/future-agi/future-agi
+  licence: Apache-2.0 core; `ee/` under an enterprise licence
+  category: data-eval
+  use: Self-hostable tracing, evals, simulations and guardrails.
+  note: Self-hosted telemetry is on by default and includes owner, admin and staff email addresses. [Opting
+    out](https://github.com/future-agi/future-agi#telemetry) still sends one registration without addresses;
+    blocking `api.futureagi.com` sends nothing.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE, LICENSE-EE at commit 25d536f1cbdf. Telemetry read in the README.
+  licence_files:
+    LICENSE: 72ffed2f0b1fdca403260663a3a4156532c4bcb6
+    LICENSE-EE: 17c89e447f526427b8d6d5a6c2f5b98ccb615a19
+
+- id: browser-use
+  name: browser-use
+  url: https://github.com/browser-use/browser-use
+  licence: MIT
+  category: data-eval
+  use: Lets a model drive a browser.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read LICENSE at commit fb2d8d0d31b2. Use and caveat text carried over, not re-checked.
+  licence_files:
+    LICENSE: 1ea3836ce58a4cd32c90c0b4f4e736d840d23780
+
+- id: bombadil
+  name: Bombadil
+  url: https://github.com/antithesishq/bombadil
+  licence: MIT
+  category: data-eval
+  use: Property-based testing of web and terminal UIs.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENCE at commit 7e3056c32f31. Checked against the README.
+  licence_files:
+    LICENCE: 90f1712ed1a47afc649a4bb456b92866a301e5c7
+
+- id: skillevaluator
+  name: SkillEvaluator
+  url: https://github.com/NVIDIA/SkillEvaluator
+  licence: Apache-2.0
+  category: data-eval
+  use: Checks agent skills and plugins in tiers, with quality gates and security scanning.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 54511aaf6cc4. Checked against the README.
+  licence_files:
+    LICENSE: b43024732d67072a617e1658d4ea112f56148341
+
+- id: skillopt
+  name: SkillOpt
+  url: https://github.com/microsoft/SkillOpt
+  licence: MIT
+  category: data-eval
+  use: Optimises the text of reusable agent skills from trajectories.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read LICENSE at commit 0d4e5f174967. Use and caveat text carried over, not re-checked.
+  licence_files:
+    LICENSE: cf7bcb2ba475e33648180599c0f83c425f1705d9
+
+- id: skill-distill
+  name: skill-distill
+  url: https://github.com/sybil-solutions/skill-distill
+  licence: MIT
+  category: data-eval
+  use: Turns a successful frontier-agent session into a skill for an open-weight model.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 4c3b307096ae. Checked against the README.
+  licence_files:
+    LICENSE: e5e85407415fa3ff3c09e0bedeb68f14cb68743b
+
+- id: dspy
+  name: DSPy
+  url: https://github.com/stanfordnlp/dspy
+  licence: MIT
+  category: data-eval
+  use: Optimises prompts and judges against a metric.
+  note: 'Our opinion: mainly useful for tuning small local judges or classifiers, and more than a frontier
+    coding agent needs.'
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read LICENSE at commit d6efe94560c7. Use and caveat text carried over, not re-checked.
+  licence_files:
+    LICENSE: be3f5c0e3fc7e6b0e7c9dddd9db313ab15bfa62b
+
+- id: openresearch
+  name: OpenResearch
+  url: https://github.com/alphaXiv/OpenResearch
+  licence: MIT
+  category: data-eval
+  use: Local-first harness and workspace for research agents.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit c4803af42817. Checked against the README.
+  licence_files:
+    LICENSE: 9797032ba850015adf4eed913c8cf879c20f2617
+
+- id: agentsview
+  name: agentsview
+  url: https://github.com/kenn-io/agentsview
+  licence: MIT
+  category: data-eval
+  use: Local search, analytics and cost tracking for coding-agent sessions.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 43b5c119ce44. Checked against the README.
+  licence_files:
+    LICENSE: 116080a15c61d845e144d52514be7758b2eeb691

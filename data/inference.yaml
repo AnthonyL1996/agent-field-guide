@@ -1,0 +1,131 @@
+# One entry per tool or dataset. Fields are explained in data/README.md.
+
+- id: vllm
+  name: vLLM
+  url: https://docs.vllm.ai/
+  licence: Apache-2.0 (from general knowledge, not checked)
+  category: serving
+  use: Serving engine for parallel requests.
+  note: See [the serving guide](../guides/self-hosting-serving.md).
+  status: active
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: colibri
+  name: colibri
+  url: https://github.com/JustVugg/colibri
+  licence: Apache-2.0
+  category: serving
+  use: Runs MoE models larger than VRAM by reading experts from RAM and disk.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 3f367b9bd0b4. Checked against the README.
+  licence_files:
+    LICENSE: 17303f1b8e08ef6280318dd81dc418e8c5bfd340
+
+- id: ktransformers
+  name: ktransformers
+  url: https://github.com/kvcache-ai/ktransformers
+  licence: Apache-2.0
+  category: serving
+  use: Runs MoE models with experts offloaded to CPU.
+  note: The source page also claimed NVMe streaming. The README mentions disk only for the prefix cache.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit ae67a6b0d5b5. README searched for disk and NVMe.
+  licence_files:
+    LICENSE: 261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64
+
+- id: club-3090
+  name: club-3090
+  url: https://github.com/noonghunna/club-3090
+  licence: Apache-2.0
+  category: serving
+  use: Serving recipes for RTX 3090 and other NVIDIA cards.
+  note: The Project Maya image carries engines under their own attribution licence.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit c0c6b8984569. Checked against the README.
+  licence_files:
+    LICENSE: 10b4cf8dc5578d061ed84baa64afdca512dc7f8e
+
+- id: vllm-benchmark-suite
+  name: vllm-benchmark-suite
+  url: https://github.com/notaDestroyer/vllm-benchmark-suite
+  licence: MIT
+  category: serving
+  use: Measures vLLM throughput with GPU telemetry. Run it before you choose a worker limit.
+  status: active
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 7f9b2aad2e48. Checked against the README.
+  licence_files:
+    LICENSE: fd66cb051799ca555f4b949ad835027ca9de90fb
+
+- id: deepseek-v4-flash
+  name: DeepSeek-V4-Flash-0731
+  url: https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731
+  licence: MIT
+  category: model
+  use: 304B parameters. About 167 GB on disk; the vLLM recipe asks for at least 200 GB of VRAM.
+  note: Needs native FP8. The recipe does not list A100.
+  status: active
+  checked: 2026-12-11
+  checked_scope: page
+  checked_how: Model card (copy of 2026-12-19) and vLLM recipe (copy of 2026-12-11) read.
+
+- id: deepseek-v41-flash
+  name: DeepSeek-V4.1-Flash-1214
+  url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
+  licence: MIT
+  category: model
+  use: 763B parameters. 510 GB on disk; the vLLM recipe estimates 614 GB of VRAM (checkpoint size times
+    1.2).
+  note: The recipe requires vLLM 0.31.0 or later.
+  status: active
+  checked: 2026-12-18
+  checked_scope: page
+  checked_how: Size from the Hugging Face API (copy of 2026-12-18); VRAM from the vLLM recipe (copy of
+    2026-12-26).
+
+- id: qwen3-coder-30b
+  name: Qwen3-Coder-30B-A3B-Instruct
+  url: https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct
+  licence: Not recorded
+  category: model
+  use: '30B MoE with 3B active. Our estimate: about 60 GB in BF16, 16 to 20 GB at 4-bit.'
+  note: Read the licence on the model card before use.
+  status: active
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: inkling-pi-adapted
+  name: Inkling-2-Mini-pi-adapted
+  url: https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted
+  licence: Apache-2.0
+  category: model
+  use: LoRA trained with RL inside the `pi` harness. See [the adaptation guide](../guides/model-adaptation.md).
+  note: Results come from its own model card.
+  status: active
+  checked: 2026-12-09
+  checked_scope: page
+  checked_how: Model card read in a copy fetched on 2026-12-09.
+
+- id: inkling-thinkingless
+  name: Inkling-2-Mini-Thinkingless
+  url: https://huggingface.co/Ash-Eriga/Inkling-2-Mini-Thinkingless
+  licence: Apache-2.0
+  category: model
+  use: Rank-1 weight edit that shortens reasoning. See [the adaptation guide](../guides/model-adaptation.md).
+  note: Single seed. Results come from its own model card.
+  status: active
+  checked: 2026-12-26
+  checked_scope: page
+  checked_how: Model card read in a copy fetched on 2026-12-26.

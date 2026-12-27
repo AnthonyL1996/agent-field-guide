@@ -1,0 +1,306 @@
+# One entry per tool or dataset. Fields are explained in data/README.md.
+
+- id: enable-banking
+  name: Enable Banking
+  url: https://enablebanking.com
+  licence: Proprietary service
+  category: banking
+  use: EEA bank account data.
+  note: 'Restricted mode works without a contract, but only for accounts that you link yourself. A [third-party
+    guide](https://www.openbankingtracker.com/guides/free-open-banking-apis) calls it free; the vendor
+    pages we read state no price. The claim of 2,700+ banks was dropped: no source found.'
+  status: parked
+  checked: 2026-12-26
+  checked_scope: page
+  checked_how: FAQ and linked-accounts docs read in copies fetched on 2026-12-26.
+
+- id: simplefin
+  name: SimpleFIN
+  url: https://www.simplefin.org
+  licence: Proprietary service
+  category: banking
+  use: US and Canada. Read-only bank data.
+  note: 'Unverified: USD 1.50 a month.'
+  status: parked
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked. A third-party guide on openbankingtracker.com (reviewed 2026-06-08) says about
+    USD 15 a year; the vendor page was not read.
+
+- id: teller
+  name: Teller
+  url: https://teller.io
+  licence: Proprietary service
+  category: banking
+  use: US bank data.
+  note: 'Unverified: free up to 100 live connections.'
+  status: parked
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked. Third-party guide on openbankingtracker.com (reviewed 2026-06-08) agrees with
+    the price or limit; the vendor page was not read.
+
+- id: plaid
+  name: Plaid
+  url: https://plaid.com
+  licence: Proprietary service
+  category: banking
+  use: US and Canada bank data.
+  note: 'Unverified: free up to about 10 live items.'
+  status: parked
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked. Third-party guide on openbankingtracker.com (reviewed 2026-06-08) agrees with
+    the price or limit; the vendor page was not read.
+
+- id: ponto
+  name: Ponto
+  url: https://myponto.com
+  licence: Proprietary service
+  category: banking
+  use: EU bank data.
+  note: 'Unverified: production use is paid.'
+  status: parked
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: ib-async
+  name: ib_async
+  url: https://github.com/ib-api-reloaded/ib_async
+  licence: BSD-2-Clause
+  category: broker
+  use: Python client for Interactive Brokers.
+  note: 'Unverified: the IBKR API is free.'
+  status: parked
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read LICENSE at commit a99250062f82. Use and caveat text carried over, not re-checked.
+  licence_files:
+    LICENSE: d115e2bdc8602a8b62ae53d6b876552424b0b7ba
+
+- id: alpaca-mcp-server
+  name: alpaca-mcp-server
+  url: https://github.com/alpacahq/alpaca-mcp-server
+  licence: MIT
+  category: broker
+  use: MCP server for Alpaca.
+  note: 'A paper-trading account is free. Unverified: the paid SIP feed costs USD 99 a month.'
+  status: parked
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 9daa38cc41d2. Paper account read in the README.
+  licence_files:
+    LICENSE: 9bd268e4e59d0160c116a7599b5e04682117b925
+
+- id: ccxt
+  name: CCXT
+  url: https://github.com/ccxt/ccxt
+  licence: MIT
+  category: broker
+  use: Library for many cryptocurrency exchanges.
+  status: parked
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read LICENSE.txt at commit 4c78eaf0e4c2. Use and caveat text carried over, not re-checked.
+  licence_files:
+    LICENSE.txt: 4cc1253c79b58fa72a3d4626d95aa7fff70f6f84
+
+- id: openbb
+  name: OpenBB
+  url: https://github.com/OpenBB-finance/OpenBB
+  licence: Apache-2.0
+  category: broker
+  use: Toolset that brings market data into applications.
+  note: Each data source has its own terms.
+  status: parked
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 97d575ea3601. Checked against the README.
+  licence_files:
+    LICENSE: 8e8cca33304520693be306cad3b55cba0c358676
+
+- id: chipsec
+  name: chipsec
+  url: https://github.com/chipsec/chipsec
+  licence: GPL-2.0
+  category: firmware-hardware
+  use: Tests UEFI and BIOS, SPI flash locks, SMRAM, Secure Boot and IOMMU settings.
+  note: 'Uses a ring-0 driver: run it only on dedicated audit hosts.'
+  status: parked
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read LICENSE, COPYING at commit 5c4593327687. Use and caveat text carried over, not re-checked.
+  licence_files:
+    LICENSE: 22fbe5dbacbe58748f688cac277d917aebb467b4
+    COPYING: 88d6794eda9bc678c26ce45970a62c9c1e960f2d
+
+- id: binwalk
+  name: binwalk v3
+  url: https://github.com/ReFirmLabs/binwalk
+  licence: MIT
+  category: firmware-hardware
+  use: Firmware extraction and analysis, written in Rust.
+  note: Extract untrusted images only inside a disposable sandbox.
+  status: parked
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 26713972e3f9. Language read in the README; the caveat is our advice.
+  licence_files:
+    LICENSE: 2e006161d7c6dc63b87331c43c7095c119b9bfe2
+
+- id: fwupd
+  name: fwupd
+  url: https://github.com/fwupd/fwupd
+  licence: LGPL-2.1
+  category: firmware-hardware
+  use: Firmware updates from LVFS, and `fwupdmgr security` for the Host Security ID.
+  status: parked
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read COPYING at commit 0c994f5f0ad1. Use and caveat text carried over, not re-checked.
+  licence_files:
+    COPYING: 4362b49151d7b34ef83b3067a8f9c9f877d72a0e
+
+- id: qemu
+  name: QEMU
+  url: https://github.com/qemu/qemu
+  licence: GPL-2.0 as a whole; parts under compatible licences
+  category: firmware-hardware
+  use: Full-system and user-mode emulation, used for firmware analysis and fuzzing.
+  note: Firmware files in the distribution have separate licences.
+  status: parked
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read COPYING, COPYING.LIB, LICENSE at commit 90f510207ed9. LICENSE read in full; COPYING.LIB
+    covers library parts.
+  licence_files:
+    COPYING: 8095135d50d970174ab0167816e259b677f4430a
+    COPYING.LIB: 99f47575b5b0f10bd1035444d143fb0a865d8d19
+    LICENSE: f19b018486a61aedb113b79f47d04845249666ae
+
+- id: chipwhisperer
+  name: ChipWhisperer
+  url: https://github.com/newaetech/chipwhisperer
+  licence: Apache-2.0 by default; some files under other licences
+  category: firmware-hardware
+  use: Power side-channel analysis and clock or voltage glitching.
+  note: Needs dedicated capture hardware. Authorised testing only. Some firmware crypto code is GPL.
+  status: parked
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE.txt at commit 967bf6d3bf78. LICENSE.txt preamble read; GPL files seen under
+    firmware/mcu/crypto.
+  licence_files:
+    LICENSE.txt: a91f2ab323f25d0e28c982e68954941f3fe190f8
+
+- id: openocd
+  name: OpenOCD
+  url: https://github.com/openocd-org/openocd
+  licence: GPL-2.0-or-later
+  category: firmware-hardware
+  use: JTAG and SWD debugging, flash dumps and readout-protection checks.
+  note: Check that debug ports and fuses are locked on production silicon.
+  status: parked
+  checked: 2026-12-27
+  checked_scope: licence
+  checked_how: Read COPYING at commit 3afb6b912434. Use and caveat text carried over, not re-checked.
+  licence_files:
+    COPYING: 0e8db929e6719b27ea8c092d2ed55cd5900c532b
+
+- id: mm-fi
+  name: MM-Fi
+  url: https://github.com/ybhbingo/MMFi_dataset
+  licence: CC-BY-NC-4.0 (dataset, from the project site)
+  category: rf-sensing
+  use: WiFi CSI, mmWave and LiDAR recordings for human sensing.
+  note: '**No commercial use.** The GitHub repository has no licence file, so its code grants no rights.
+    `Widar 3.0`, an alternative, needs an academic data-use agreement.'
+  status: parked
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: No licence file at commit c9c1e3a8d509. Dataset licence read on ntu-aiot-lab.github.io/mm-fi
+    on 2026-12-27.
+  licence_files: {}
+
+- id: sensefi
+  name: SenseFi
+  url: https://github.com/xyanchen/WiFi-CSI-Sensing-Benchmark
+  licence: MIT (code)
+  category: rf-sensing
+  use: Benchmark and library for WiFi CSI sensing.
+  note: The four datasets it uses have their own terms. The source page said CC-BY for data; the README
+    does not state a data licence.
+  status: parked
+  checked: 2026-12-27
+  checked_scope: licence+note
+  checked_how: Read LICENSE at commit 15fd872433a4. README searched for licence terms.
+  licence_files:
+    LICENSE: 72cc6cc5f00e5d530a2abcd03c7d41f060de34ea
+
+- id: satnogs
+  name: SatNOGS
+  url: https://db.satnogs.org
+  licence: CC-BY-SA
+  category: rf-sensing
+  use: Satellite signal recordings.
+  note: Share-alike.
+  status: parked
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: radioml
+  name: RadioML
+  url: https://www.deepsig.ai/datasets
+  licence: NC-SA
+  category: rf-sensing
+  use: Radio modulation datasets.
+  note: '**No commercial use**; share-alike.'
+  status: parked
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: opensky
+  name: OpenSky
+  url: https://opensky-network.org
+  licence: Non-profit use only
+  category: rf-sensing
+  use: Aircraft transponder data.
+  note: '**Non-profit use only.**'
+  status: parked
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: materials-project
+  name: Materials Project
+  url: https://materialsproject.org
+  licence: CC-BY-4.0
+  category: materials
+  use: Computed materials properties, through an official API.
+  status: parked
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
+
+- id: omat24
+  name: OMat24
+  url: https://huggingface.co/datasets/facebook/OMAT24
+  licence: CC-BY-4.0
+  category: materials
+  use: Density-functional-theory calculations.
+  status: parked
+  checked: null
+  checked_scope: none
+  checked_how: Not re-checked. Carried over from not-for-humans commit 34560ae, whose page date did not
+    say what was checked.
