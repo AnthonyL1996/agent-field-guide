@@ -10,7 +10,7 @@ The last column says when an entry was checked and what was read. [Field meaning
 
 | Name | Use | Licence | Caveat | Checked |
 |---|---|---|---|---|
-| [Enable Banking](https://enablebanking.com) | EEA bank account data. | Proprietary service | Restricted mode works without a contract, but only for accounts that you link yourself. A [third-party guide](https://www.openbankingtracker.com/guides/free-open-banking-apis) calls it free; the vendor pages we read state no price. The claim of 2,700+ banks was dropped: no source found. | 2026-12-26 (publisher's page) |
+| [Enable Banking](https://enablebanking.com) | EEA bank account data. | Proprietary service | Restricted mode covers only accounts that you link yourself. The vendor FAQ describes volume-based pricing with a monthly minimum invoice, and does not say whether restricted mode is free. A [third-party guide](https://www.openbankingtracker.com/guides/free-open-banking-apis) calls it free. The claim of 2,700+ banks was dropped: no source found. | 2026-12-26 (publisher's page) |
 | [SimpleFIN](https://www.simplefin.org) | US and Canada. Read-only bank data. | Proprietary service | Unverified: USD 1.50 a month. | unverified |
 | [Teller](https://teller.io) | US bank data. | Proprietary service | Unverified: free up to 100 live connections. | unverified |
 | [Plaid](https://plaid.com) | US and Canada bank data. | Proprietary service | Unverified: free up to about 10 live items. | unverified |

@@ -101,6 +101,14 @@ def test_old_entries_warn_but_do_not_fail(repo, monkeypatch, capsys):
     assert "example-site" not in out  # parked
 
 
+def test_expired_entries_fail_after_180_days(entries, repo, monkeypatch):
+    checked = entries[0]["checked"]
+    monkeypatch.setattr(check, "load_entries", lambda root: entries)
+    monkeypatch.setattr(check, "files", lambda root, *patterns: [])
+    assert check.check_expired(repo, checked + datetime.timedelta(days=180)) == []
+    assert "181 days ago" in check.check_expired(repo, checked + datetime.timedelta(days=181))[0]
+
+
 def test_broken_data_fails_instead_of_crashing(repo):
     (repo / "data" / "inference.yaml").write_text("- [unclosed\n")
     results, _ = check.run(repo, TODAY)

@@ -34,9 +34,17 @@ def drop_licence(root):
     path.write_text(text, encoding="utf-8")
 
 
+def age_guide(root):
+    path = root / "guides" / "protocols.md"
+    text, count = re.subn(r"(Last verified: )\d{4}", r"\g<1>2020", path.read_text(encoding="utf-8"), count=1)
+    assert count == 1, "mutation is out of date: no date found"
+    path.write_text(text, encoding="utf-8")
+
+
 SVG = "assets/diagrams/inference-throughput-dark.svg"
 COMPOSE = "templates/docker-compose.vllm-agent.yml"
 CI = ".github/workflows/ci.yml"
+REMOTE = ".github/workflows/remote-check.yml"
 
 # (description, check that must fail, change)
 MUTATIONS = [
@@ -55,6 +63,12 @@ MUTATIONS = [
     ("guide without a date", "dates", replace("guides/protocols.md", "Last verified:", "Verified:")),
     ("action not pinned", "workflows", replace(CI, "@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1", "@v7")),
     ("workflow with write access", "workflows", replace(CI, "contents: read", "contents: write")),
+    ("remote check failure hidden", "workflows", replace(REMOTE, "check_remote.py\n", "check_remote.py || true\n")),
+    ("schedule removed", "workflows", replace(REMOTE, '  schedule:\n    - cron: "17 5 * * 1"\n', "")),
+    ("test step removed", "workflows", replace(CI, "      - run: python -m pytest -q\n", "")),
+    ("unpinned package in a workflow", "workflows", replace(CI, "requirements.txt\n", "requirements.txt requests\n")),
+    ("root licence replaced", "licence", replace("LICENSE", "MIT + NO CLAUDE License (MITNC-1.0)", "MIT License")),
+    ("old guide", "expired", age_guide),
     ("rule without a check", "rules", append("AGENTS.md", "- Be excellent.\n")),
 ]
 

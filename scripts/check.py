@@ -16,7 +16,8 @@ from catalogue import DataError, load_entries, load_pages, load_yaml, validate
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MAX_LINES = 100
-MAX_AGE_DAYS = 90
+MAX_AGE_DAYS = 90  # Warn after this.
+EXPIRED_DAYS = 180  # Fail after this.
 SKIP_DIRS = {".git", ".venv", ".pytest_cache", "__pycache__", "node_modules"}
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 HTML_LINK = re.compile(r'\b(?:src|srcset|href)="([^"]+)"')
@@ -181,17 +182,70 @@ def check_dates(root, today):
     return errors
 
 
+def check_expired(root, today):
+    """Active entries and guides fail when they were last checked too long ago."""
+    errors = []
+    for entry in load_entries(root):
+        date = entry.get("checked")
+        if entry.get("status") == "active" and isinstance(date, datetime.date) \
+                and (today - date).days > EXPIRED_DAYS:
+            errors.append(f"{entry.get('id')}: checked {(today - date).days} days ago; "
+                          "check it again, set it to unverified, or park it")
+    for path in files(root, "guides/*.md"):
+        date = guide_date(path)
+        if date and (today - date).days > EXPIRED_DAYS:
+            errors.append(f"{name(root, path)}: verified {(today - date).days} days ago")
+    return errors
+
+
+def check_licence(root, today):
+    """The root licence is still MITNC-1.0."""
+    path = root / "LICENSE"
+    if not path.exists() or not path.read_text(encoding="utf-8").startswith(
+            "MIT + NO CLAUDE License (MITNC-1.0)"):
+        return ["LICENSE must be MITNC-1.0"]
+    return []
+
+
+INSTALL = "pip install -r requirements.txt"
+REQUIRED_RUNS = {
+    "ci.yml": [INSTALL, "python scripts/check.py", "python -m pytest -q", "python scripts/mutate.py"],
+    "remote-check.yml": [INSTALL, "python scripts/check_remote.py"],
+}
+
+
+def check_workflow_steps(label, data):
+    """The workflows run exactly the expected commands, and nothing hides a failure."""
+    errors = []
+    steps = [step for job in data.get("jobs", {}).values() for step in job.get("steps", [])]
+    runs = [step["run"].strip() for step in steps if "run" in step]
+    if runs != REQUIRED_RUNS[label]:
+        errors.append(f"{label}: run steps must be exactly {REQUIRED_RUNS[label]}")
+    for part in [*data.get("jobs", {}).values(), *steps]:
+        if "continue-on-error" in part or "if" in part:
+            errors.append(f"{label}: no 'if' or 'continue-on-error'")
+    triggers = data.get("on", data.get(True)) or {}  # YAML 1.1 reads the key "on" as true.
+    needed = {"ci.yml": {"push", "pull_request"}, "remote-check.yml": {"schedule", "workflow_dispatch"}}
+    if not needed[label] <= set(triggers):
+        errors.append(f"{label}: must be triggered by {sorted(needed[label])}")
+    return errors
+
+
 def check_workflows(root, today):
     """Workflows are read-only, and actions and packages are pinned."""
     errors = []
     workflows = files(root, ".github/workflows/*.yml", ".github/workflows/*.yaml")
     if not workflows:
         errors.append("no workflows found")
+    present = {path.name for path in workflows}
+    errors += [f"{missing}: workflow is missing" for missing in sorted(set(REQUIRED_RUNS) - present)]
     for path in workflows:
         label = name(root, path)
         data = load_yaml(path)
         if data.get("permissions") != {"contents": "read"}:
             errors.append(f"{label}: top-level permissions must be exactly 'contents: read'")
+        if path.name in REQUIRED_RUNS:
+            errors += check_workflow_steps(path.name, data)
         for job, spec in data.get("jobs", {}).items():
             if "permissions" in spec:
                 errors.append(f"{label}: job {job} must not change the permissions")
@@ -232,6 +286,8 @@ CHECKS = {
     "templates": check_templates,
     "lines": check_lines,
     "dates": check_dates,
+    "expired": check_expired,
+    "licence": check_licence,
     "workflows": check_workflows,
     "rules": check_rules,
 }

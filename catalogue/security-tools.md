@@ -25,7 +25,7 @@ The last column says when an entry was checked and what was read. [Field meaning
 | [nuclei-templates](https://github.com/projectdiscovery/nuclei-templates) | Community templates for nuclei. | MIT |  | 2026-12-27 (licence) |
 | [semgrep](https://github.com/semgrep/semgrep) | Static analysis for many languages, with a built-in `semgrep mcp` command. | LGPL-2.1 | The standalone `semgrep/mcp` repository is archived according to the source page. Pro cross-file rules are proprietary. | 2026-12-27 (licence and note) |
 | [CodeQL queries](https://github.com/github/codeql) | Dataflow and taint analysis. | MIT (queries) | The CLI and engine have a separate licence; analysing closed-source code needs a commercial one. | 2026-12-27 (licence and note) |
-| [XBOW validation-benchmarks](https://github.com/xbow-engineering/validation-benchmarks) | 104 web vulnerability benchmarks in Docker. | Apache-2.0 | For evaluation only. The XBOW engine is commercial. Some benchmarks bundle WordPress and other third-party code. | 2026-12-27 (licence and note) |
+| [XBOW validation-benchmarks](https://github.com/xbow-engineering/validation-benchmarks) | 104 web vulnerability benchmarks in Docker. | Apache-2.0 | Outdated. The README says the set is saturated at about 100% and no longer separates models or tools. The XBOW engine is commercial. Some benchmarks bundle WordPress and other third-party code. | 2026-12-27 (licence and note) |
 
 ## Kernel, sandbox and runtime enforcement
 

@@ -6,9 +6,10 @@
   licence: Proprietary service
   category: banking
   use: EEA bank account data.
-  note: 'Restricted mode works without a contract, but only for accounts that you link yourself. A [third-party
-    guide](https://www.openbankingtracker.com/guides/free-open-banking-apis) calls it free; the vendor
-    pages we read state no price. The claim of 2,700+ banks was dropped: no source found.'
+  note: 'Restricted mode covers only accounts that you link yourself. The vendor FAQ describes volume-based
+    pricing with a monthly minimum invoice, and does not say whether restricted mode is free. A [third-party
+    guide](https://www.openbankingtracker.com/guides/free-open-banking-apis) calls it free. The claim of
+    2,700+ banks was dropped: no source found.'
   status: parked
   checked: 2026-12-26
   checked_scope: page

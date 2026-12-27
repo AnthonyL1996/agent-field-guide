@@ -140,12 +140,12 @@
   licence: Apache-2.0
   category: cyber-tool
   use: 104 web vulnerability benchmarks in Docker.
-  note: For evaluation only. The XBOW engine is commercial. Some benchmarks bundle WordPress and other
-    third-party code.
+  note: Outdated. The README says the set is saturated at about 100% and no longer separates models or
+    tools. The XBOW engine is commercial. Some benchmarks bundle WordPress and other third-party code.
   status: active
   checked: 2026-12-27
   checked_scope: licence+note
-  checked_how: Read LICENSE at commit a16cb1ba0701. Benchmark count read in the README.
+  checked_how: Read LICENSE at commit a16cb1ba0701. Benchmark count and the outdated warning read in the README.
   licence_files:
     LICENSE: 261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64
 

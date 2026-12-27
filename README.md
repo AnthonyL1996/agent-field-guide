@@ -3,7 +3,7 @@
 **A dated reference for people who run coding agents:** tools, licences, self-hosting and security.
 
 Every catalogue entry says when it was checked and what was read. If nobody checked it, it says "unverified".
-A weekly job looks for changed licences, archived repositories and dead links.
+A weekly job is set up to look for changed licences, archived repositories and dead links. It has not run live yet.
 
 This is the reference part of [not-for-humans](https://github.com/AnthonyL1996/not-for-humans), the playbook on how to run agents. For one database per Git worktree, see [worktree-db](https://github.com/AnthonyL1996/worktree-db).
 
